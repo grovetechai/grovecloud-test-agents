@@ -1,0 +1,9 @@
+{
+  "name": "grovecloud-test-agents",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Testovací appka pro Grove Cloud: 3 AI agenti s x-grove-agent hlavičkou, ať jde ověřit záložku AI agenti v Defenderu.",
+  "type": "module",
+  "engines": { "node": ">=20" },
+  "scripts": { "start": "node server.js" }
+}
