@@ -1,1 +1,1 @@
-{ "packages": [{ "name": "guzzlehttp/guzzle", "version": "7.4.2" }], "packages-dev": [] }
+{ "packages": [{ "name": "guzzlehttp/guzzle", "version": "8.9.1" }], "packages-dev": [] }

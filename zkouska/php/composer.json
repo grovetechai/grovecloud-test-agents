@@ -1,1 +1,1 @@
-{ "name": "grovetechai/zkouska", "require": { "guzzlehttp/guzzle": "7.4.2" } }
+{ "name": "grovetechai/zkouska", "require": { "guzzlehttp/guzzle": "8.9.1" } }
