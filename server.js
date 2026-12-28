@@ -61,7 +61,12 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && cesta === "/login") {
       const f = new URLSearchParams(await telo(req)), email = (f.get("email") ?? "").slice(0, 200);
       if (prilisPokusu(email)) return json(429, { chyba: "Příliš mnoho pokusů." });
-      const u = UZIVATELE.find((x) => x.email === email && x.heslo === f.get("password"));
+      const heslo = (f.get("password") ?? "").slice(0, 200), e = email.toLowerCase(), h = heslo.toLowerCase();
+      // Údaje jsou veřejné a vymyšlené, takže odpustíme mezery, velká písmena a zkopírovaný celý řádek.
+      const u = UZIVATELE.find((x) => e.includes(x.email) && h.includes(x.heslo));
+      // Jen tvar, nikdy zadané hodnoty.
+      if (e.includes("@zkouska.example")) console.log("prihlaseni", JSON.stringify({ ok: !!u, kdo: u?.id ?? null, emailPresne: UZIVATELE.some((x) => x.email === email), hesloPresne: UZIVATELE.some((x) => x.heslo === heslo), delkaEmailu: email.length, delkaHesla: heslo.length }));
+      else console.log("prihlaseni neznamy e-mail", JSON.stringify({ delkaEmailu: email.length, delkaHesla: heslo.length, zavinac: email.includes("@") }));
       if (!u) return posli(303, "", "text/plain", { location: "/login?error=1" });
       const id = randomBytes(24).toString("hex");
       if (relace.size > 500) relace.clear();
