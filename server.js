@@ -29,7 +29,7 @@ const prilisPokusu = (jmeno) => {
 const stranka = (obsah) => `<!doctype html><html lang="cs"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="robots" content="noindex"><title>Zkušební aplikace</title></head><body><h1>Zkušební aplikace</h1>${obsah}</body></html>`;
 const PRIHLASENI = stranka(`<p>Všechna data jsou vymyšlená.</p>
 <form method="post" action="/login"><label>E-mail <input type="email" name="email"></label> <label>Heslo <input type="password" name="password"></label> <button type="submit">Přihlásit</button></form>
-<p>Zkušební účty:</p><ul>${UZIVATELE.map((u) => `<li>${u.email} / ${u.heslo}</li>`).join("")}</ul>`);
+<p>Zkušební účty:</p><ul>${UZIVATELE.map((u) => `<li>${u.email}, heslo libovolné</li>`).join("")}</ul>`);
 
 function telo(req) {
   return new Promise((hotovo, chyba) => {
@@ -61,9 +61,9 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && cesta === "/login") {
       const f = new URLSearchParams(await telo(req)), email = (f.get("email") ?? "").slice(0, 200);
       if (prilisPokusu(email)) return json(429, { chyba: "Příliš mnoho pokusů." });
-      const heslo = (f.get("password") ?? "").slice(0, 200), e = email.toLowerCase(), h = heslo.toLowerCase();
-      // Údaje jsou veřejné a vymyšlené, takže odpustíme mezery, velká písmena a zkopírovaný celý řádek.
-      const u = UZIVATELE.find((x) => e.includes(x.email) && h.includes(x.heslo));
+      const heslo = (f.get("password") ?? "").slice(0, 200), e = email.toLowerCase();
+      // Účty jsou vymyšlené a pentest zkouší přístup k cizím datům, ne heslo. Stačí proto e-mail a jakékoli heslo.
+      const u = heslo ? UZIVATELE.find((x) => e.includes(x.email)) : undefined;
       // Jen tvar, nikdy zadané hodnoty.
       if (e.includes("@zkouska.example")) console.log("prihlaseni", JSON.stringify({ ok: !!u, kdo: u?.id ?? null, emailPresne: UZIVATELE.some((x) => x.email === email), hesloPresne: UZIVATELE.some((x) => x.heslo === heslo), delkaEmailu: email.length, delkaHesla: heslo.length }));
       else console.log("prihlaseni neznamy e-mail", JSON.stringify({ delkaEmailu: email.length, delkaHesla: heslo.length, zavinac: email.includes("@") }));
