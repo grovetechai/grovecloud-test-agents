@@ -1,8 +1,0 @@
-{
-  "name": "zkouska-skenu",
-  "private": true,
-  "dependencies": {
-    "express": "^4.19.2",
-    "vc-zkouska-neexistuje-1798691548": "^1.0.0"
-  }
-}
